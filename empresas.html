@@ -1,12 +1,38 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Google Tag Manager (GTM-WS3T5W6V) -->
+<script id="bn-consent-head">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  // 1) Default obrigatório antes do GTM (Consent Mode v2)
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+
+  // 2) Restaura escolha persistida antes de carregar tags
+  try {
+    var saved = JSON.parse(localStorage.getItem('brisanet-consent') || 'null');
+    if (saved && typeof saved === 'object') {
+      gtag('consent', 'update', {
+        'ad_storage': saved.ad_storage === 'granted' ? 'granted' : 'denied',
+        'ad_user_data': saved.ad_user_data === 'granted' ? 'granted' : 'denied',
+        'ad_personalization': saved.ad_personalization === 'granted' ? 'granted' : 'denied',
+        'analytics_storage': saved.analytics_storage === 'granted' ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) {}
+</script>
+  <!-- Google Tag Manager (GTM-TL4ZKML) -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WS3T5W6V');</script>
+  })(window,document,'script','dataLayer','GTM-TL4ZKML');</script>
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1594,7 +1620,7 @@
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WS3T5W6V"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TL4ZKML"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
@@ -2339,5 +2365,61 @@
 
   </script>
   <script src="lead-modal.js?v=20261110-canais1"></script>
+
+<div id="bn-consent" role="dialog" aria-label="Preferências de cookies" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b2b45;color:#fff;padding:16px 20px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 -4px 20px rgba(0,0,0,.25);">
+  <div style="max-width:960px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <p style="margin:0;flex:1 1 420px;">
+      Usamos cookies para medir acessos, desempenho dos anúncios e melhorar sua experiência.
+      Você pode aceitar, recusar ou alterar sua escolha a qualquer momento.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" id="bn-reject" style="padding:10px 18px;border:1px solid #fff;background:transparent;color:#fff;border-radius:6px;cursor:pointer;font:600 14px/1 system-ui,sans-serif;">Recusar</button>
+      <button type="button" id="bn-accept" style="padding:10px 18px;border:0;background:#00a651;color:#fff;border-radius:6px;cursor:pointer;font:600 14px/1 system-ui,sans-serif;">Aceitar</button>
+    </div>
+  </div>
+</div>
+<button type="button" id="bn-preferences" aria-label="Alterar preferências de cookies" style="display:none;position:fixed;left:14px;bottom:14px;z-index:99990;background:rgba(11,43,69,.9);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:500 12px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);">Preferências de cookies</button>
+<script id="bn-consent-body">
+  (function () {
+    var banner = document.getElementById('bn-consent');
+    var prefsBtn = document.getElementById('bn-preferences');
+    var KEY = 'brisanet-consent';
+
+    function showBanner() {
+      banner.style.display = 'block';
+      prefsBtn.style.display = 'none';
+    }
+
+    function showPrefsBtn() {
+      banner.style.display = 'none';
+      prefsBtn.style.display = 'inline-block';
+    }
+
+    function apply(granted) {
+      var state = {
+        'ad_storage': granted ? 'granted' : 'denied',
+        'ad_user_data': granted ? 'granted' : 'denied',
+        'ad_personalization': granted ? 'granted' : 'denied',
+        'analytics_storage': granted ? 'granted' : 'denied'
+      };
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'update', state);
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      showPrefsBtn();
+    }
+
+    try {
+      if (localStorage.getItem(KEY)) showPrefsBtn();
+      else showBanner();
+    } catch (e) {
+      showBanner();
+    }
+
+    document.getElementById('bn-accept').addEventListener('click', function () { apply(true); });
+    document.getElementById('bn-reject').addEventListener('click', function () { apply(false); });
+    prefsBtn.addEventListener('click', showBanner);
+  })();
+</script>
 </body>
 </html>
